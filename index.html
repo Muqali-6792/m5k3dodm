@@ -2765,6 +2765,14 @@
     body.font-xlarge .sim-row { flex-wrap: wrap; }
     body.font-xlarge .sim-row > .sim-col { min-width: 140px; }
   </style>
+  <link rel="manifest" href="./manifest.json">
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js');
+    });
+  }
+</script>
 </head>
 <body>
 
