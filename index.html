@@ -11429,6 +11429,7 @@ ensureAssetCategoryLists();
         { code: '45', name: '宮崎県', factor: 0.81 }, { code: '46', name: '鹿児島県', factor: 0.83 },
         { code: '47', name: '沖縄県', factor: 0.80 }
       ];
+      window._SIM_MASTER_DEFAULTS = { jobs: DEFAULT_JOBS, scales: DEFAULT_SCALES, prefs: DEFAULT_PREFS };
 
       // 2026年基準 制度・税制パラメータ
       const DEFAULT_TAX_PARAMS = {
@@ -15626,15 +15627,18 @@ ensureAssetCategoryLists();
           inheritBasicBase: 3000, inheritBasicPerHeir: 600, inheritLifeInsPerHeir: 500,
           giftAnnualExempt: 110, smallLandDiscountPct: 80
         };
-        const fallbackJobs = [
-          { id: 'job_it', name: 'ITエンジニア', baseIncome: 400, bonusMonths: 3.0, curve: [1,1.15,1.3,1.45,1.6,1.72,1.8,1.75,1.4,1.1] }
-        ];
-        const fallbackScales = [
-          { id: 'scale_large', name: '大手企業', factor: 1.15 },
-          { id: 'scale_mid', name: '中堅企業', factor: 1.00 },
-          { id: 'scale_small', name: '中小企業', factor: 0.88 }
-        ];
-        const fallbackPrefs = [{ code: '13', name: '東京都', factor: 1.18 }];
+        const _defM = window._SIM_MASTER_DEFAULTS || {};
+const fallbackJobs = Array.isArray(_defM.jobs) && _defM.jobs.length ? _defM.jobs : [
+  { id: 'job_it', name: 'ITエンジニア', baseIncome: 400, bonusMonths: 3.0, curve: [1,1.15,1.3,1.45,1.6,1.72,1.8,1.75,1.4,1.1] }
+];
+const fallbackScales = Array.isArray(_defM.scales) && _defM.scales.length ? _defM.scales : [
+  { id: 'scale_large', name: '大手企業', factor: 1.15 },
+  { id: 'scale_mid', name: '中堅企業', factor: 1.00 },
+  { id: 'scale_small', name: '中小企業', factor: 0.88 }
+];
+const fallbackPrefs = Array.isArray(_defM.prefs) && _defM.prefs.length ? _defM.prefs : [
+  { code: '13', name: '東京都', factor: 1.18 }
+];
         const fallbackEdu = [
           { key: 'kinder_pub', stage: '未就学', name: '幼稚園・保育園（公立・3〜5歳）', annual: 18 },
           { key: 'kinder_priv', stage: '未就学', name: '幼稚園・保育園（私立・3〜5歳）', annual: 35 },
