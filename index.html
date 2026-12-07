@@ -19300,23 +19300,23 @@ ensureAssetCategoryLists();
       }
 
       function getMasterRaw() {
-        let ls = {};
-        try { ls = JSON.parse(localStorage.getItem('lifeplan_sim_v1') || '{}'); } catch {}
-        const s1 = (window._SimPlanState && typeof window._SimPlanState.getMasterData === 'function')
-          ? (window._SimPlanState.getMasterData() || {}) : {};
-        const s2 = (window.SimApp && typeof window.SimApp.getMasterData === 'function')
-          ? (window.SimApp.getMasterData() || {}) : {};
-        return {
-          ...ls,
-          ...s2,
-          ...s1,
-          jobs: (s1.jobs?.length ? s1.jobs : (s2.jobs?.length ? s2.jobs : (ls.jobs || []))),
-          scales: (s1.scales?.length ? s1.scales : (s2.scales?.length ? s2.scales : (ls.scales || []))),
-          prefs: (s1.prefs?.length ? s1.prefs : (s2.prefs?.length ? s2.prefs : (ls.prefs || []))),
-          taxParams: { ...(ls.taxParams || {}), ...(s2.taxParams || {}), ...(s1.taxParams || {}) },
-          eventPresets: (s1.eventPresets?.length ? s1.eventPresets : (s2.eventPresets?.length ? s2.eventPresets : (ls.eventPresets || [])))
-        };
-      }
+     let ls = {};
+     try { ls = JSON.parse(localStorage.getItem('lifeplan_sim_v1') || '{}'); } catch {}
+     const s1 = (window._SimPlanState && typeof window._SimPlanState.getMasterData === 'function')
+       ? (window._SimPlanState.getMasterData() || {}) : {};
+     const s2 = (window.SimApp && typeof window.SimApp.getMasterData === 'function')
+       ? (window.SimApp.getMasterData() || {}) : {};
+     return {
+       ...ls,
+       ...s1,
+       ...s2,
+       jobs: (s2.jobs?.length ? s2.jobs : (ls.jobs?.length ? ls.jobs : (s1.jobs || []))),
+       scales: (s2.scales?.length ? s2.scales : (ls.scales?.length ? ls.scales : (s1.scales || []))),
+       prefs: (s2.prefs?.length ? s2.prefs : (ls.prefs?.length ? ls.prefs : (s1.prefs || []))),
+       taxParams: { ...(ls.taxParams || {}), ...(s1.taxParams || {}), ...(s2.taxParams || {}) },
+       eventPresets: (s2.eventPresets?.length ? s2.eventPresets : (ls.eventPresets?.length ? ls.eventPresets : (s1.eventPresets || [])))
+     };
+   }
 
       function escHtml(s) {
         return String(s ?? '').replace(/[&<>"']/g, m => ({
